@@ -5,19 +5,20 @@
   "subtask": "Activity prediction",
   "ml_task": "classification",
   "status": "extracted",
-  "caveat": "The model averages 3 fine-tuned GROVER folds, each trained on its own ~80% split of this table; the splits were not recorded.",
+  "caveat": "The model averages three networks, each trained on 1,210 of the 1,513 molecules of the source table. The file has the 1,496 that trained at least one; 17 trained none.",
   "licence_note": "Licence values are copied from the October record and are under review.",
   "label_origin": "measured",
   "negatives": "measured",
-  "training_subset": "superset",
+  "training_subset": "train_split",
+  "n_trained": 1496,
   "data_match": "exact",
   "endpoints": [
     {
       "name": "bace_inhibition",
       "status": "extracted",
       "file": "data/bace_inhibition.csv",
-      "n_rows": 1513,
-      "n_positives": 691,
+      "n_rows": 1496,
+      "n_positives": 677,
       "label_type": "binary",
       "label_rule": "1 = BACE-1 inhibitor, 0 = not (MoleculeNet BACE Class column)",
       "n_excluded": 0,
@@ -28,8 +29,9 @@
       "data_license": "CC-BY-SA-3.0",
       "data_license_source": "https://chembl.gitbook.io/chembl-interface-documentation/about",
       "data_license_basis": "database-terms",
-      "evidence": "predict.py averages fold_0/1/2 (ensemble_size 3); GROVER's recipe uses --num_folds 3 with 80/10/10 splits; same case as eos481p and eos5smc",
-      "note": "GROVER finetuning copy of MoleculeNet BACE"
+      "evidence": "The training rows were rebuilt with the GROVER recipe (scaffold split 80/10/10, seeds 0, 1 and 2): https://github.com/tencent-ailab/grover/blob/afcf06bc30f3af93b8e4a74be7069d88c675b3f4/README.md. The checkpoints save nothing that confirms the splits, so they are inferred: the same recipe fits the six GROVER models that can be tested.",
+      "note": "MoleculeNet BACE as in the GROVER repository. The 1s have a pIC50 of 7 or more, except 17 of them.",
+      "confidence": "medium"
     }
   ],
   "libraries": [
